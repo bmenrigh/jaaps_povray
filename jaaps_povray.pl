@@ -415,7 +415,7 @@ if (defined $cgi_var->param('action_button')) {
 
     # base shape
     unless ((defined scalar $cgi_var->param('base_shape')) &&
-	    (is_int_range($cgi_var->param('base_shape'),
+	    (is_int_range(scalar $cgi_var->param('base_shape'),
 			  0, $MAX_SHAPE_NUM) == 1)) {
 
 	html_warn('Base shape malformed.');
