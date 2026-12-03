@@ -428,7 +428,7 @@ if (defined $cgi_var->param('action_button')) {
 
     # Material
     unless ((defined scalar $cgi_var->param('usermat')) &&
-	    (is_int_range($cgi_var->param('usermat'),
+	    (is_int_range(scalar $cgi_var->param('usermat'),
 			  0, 5) == 1)) {
 
 	html_warn('Material malformed.');
@@ -452,7 +452,7 @@ if (defined $cgi_var->param('action_button')) {
     foreach my $dir ('x', 'y', 'z') {
 	# rotate by direction $dir
 	unless ((defined scalar $cgi_var->param('rot_' . $dir)) &&
-		(is_float_range($cgi_var->param('rot_' . $dir),
+		(is_float_range(scalar $cgi_var->param('rot_' . $dir),
 				-360, 360) == 1)) {
 
 	    html_warn('Rotate ' . $dir . ' must be in the range [-360, 360]');
@@ -468,7 +468,7 @@ if (defined $cgi_var->param('action_button')) {
 
     # Cut width
     unless ((defined scalar $cgi_var->param('cut_width')) &&
-	    (is_int_range($cgi_var->param('cut_width'),
+	    (is_int_range(scalar $cgi_var->param('cut_width'),
 			  1, 5) == 1)) {
 
 	html_warn('Cut thickness malformed.');
@@ -481,7 +481,7 @@ if (defined $cgi_var->param('action_button')) {
 
     # Background
     unless ((defined scalar $cgi_var->param('userbg')) &&
-	    (is_int_range($cgi_var->param('userbg'),
+	    (is_int_range(scalar $cgi_var->param('userbg'),
 			  0, 2) == 1)) {
 
 	html_warn('Background malformed.');
@@ -514,7 +514,7 @@ if (defined $cgi_var->param('action_button')) {
 	    push @url_args, 'use_' . $i . '=' . $cgi_var->param('use_' . $i);
 
 	    unless ((defined scalar $cgi_var->param('sym_' . $i)) &&
-		    (is_int_range($cgi_var->param('sym_' . $i),
+		    (is_int_range(scalar $cgi_var->param('sym_' . $i),
 				  1, $MAX_CUT_NUM) == 1)) {
 
 		html_warn('Cut ' . $i . ' -- symmetry malformed.');
@@ -523,7 +523,7 @@ if (defined $cgi_var->param('action_button')) {
 	    push @url_args, 'sym_' . $i . '=' . $cgi_var->param('sym_' . $i);
 
 	    unless ((defined scalar $cgi_var->param('type_' . $i)) &&
-		    (is_int_range($cgi_var->param('type_' . $i),
+		    (is_int_range(scalar $cgi_var->param('type_' . $i),
 				  1, 2) == 1)) {
 
 		html_warn('Cut Type ' . $i . ' -- type not defined.');
@@ -533,7 +533,7 @@ if (defined $cgi_var->param('action_button')) {
 
 	    if ($cgi_var->param('type_' . $i) == 1) {
 		unless ((defined scalar $cgi_var->param('depth_' . $i)) &&
-			(is_float_range($cgi_var->param('depth_' . $i),
+			(is_float_range(scalar $cgi_var->param('depth_' . $i),
 					0, 300) == 1)) {
 
 		    html_warn('Cut ' . $i . ' -- depth malformed ' .
@@ -545,7 +545,7 @@ if (defined $cgi_var->param('action_button')) {
 
 	    if ($cgi_var->param('type_' . $i) == 2) {
 		unless ((defined scalar $cgi_var->param('depth_' . $i)) &&
-			(is_float_range($cgi_var->param('depth_' . $i),
+			(is_float_range(scalar $cgi_var->param('depth_' . $i),
 					0, 90) == 1)) {
 
 		    html_warn('Cut ' . $i . ' -- depth angle malformed ' .
@@ -559,7 +559,7 @@ if (defined $cgi_var->param('action_button')) {
 		$cgi_var->param('depth_' . $i);
 
 	    unless ((defined scalar $cgi_var->param('apex_' . $i)) &&
-		    (is_float_range($cgi_var->param('apex_' . $i),
+		    (is_float_range(scalar $cgi_var->param('apex_' . $i),
 				    -1000, 1000) == 1)) {
 
 		html_warn('Cut ' . $i . ' -- apex malformed ' .
@@ -569,7 +569,7 @@ if (defined $cgi_var->param('action_button')) {
 	    push @url_args, 'apex_' . $i . '=' . $cgi_var->param('apex_' . $i);
 
 	    unless ((defined scalar $cgi_var->param('color_' . $i)) &&
-		    (is_int_range($cgi_var->param('color_' . $i),
+		    (is_int_range(scalar $cgi_var->param('color_' . $i),
 				  0, $MAX_COLOR_NUM) == 1)) {
 
 		html_warn('Cut ' . $i . ' -- color malformed.');
@@ -581,7 +581,7 @@ if (defined $cgi_var->param('action_button')) {
 	    foreach my $dir ('x', 'y', 'z') {
 		# cuts rotation per dir
 		unless ((defined scalar $cgi_var->param('rotc_' . $dir . '_' . $i)) &&
-			(is_float_range($cgi_var->param('rotc_' .
+			(is_float_range(scalar $cgi_var->param('rotc_' .
 							$dir . '_' . $i),
 					-360, 360) == 1)) {
 
@@ -595,7 +595,7 @@ if (defined $cgi_var->param('action_button')) {
 		# Cuts translation per dir
 		unless ((defined scalar $cgi_var->param('transc_' . $dir .
 						 '_' . $i)) &&
-			(is_float_range($cgi_var->param('transc_' .
+			(is_float_range(scalar $cgi_var->param('transc_' .
 							$dir . '_' . $i),
 					-1, 1) == 1)) {
 
@@ -610,16 +610,16 @@ if (defined $cgi_var->param('action_button')) {
 
 	    $replacements{'TEXT_CUT_' . $i} =
 		'{' . join(', ', (
-			       $cgi_var->param('sym_' . $i),
+			       scalar $cgi_var->param('sym_' . $i),
 			       $jdepth,
-			       $cgi_var->param('apex_' . $i),
-			       $cgi_var->param('color_' . $i),
-			       $cgi_var->param('rotc_x_' . $i),
-			       $cgi_var->param('rotc_y_' . $i),
-			       $cgi_var->param('rotc_z_' . $i),
-			       $cgi_var->param('transc_x_' . $i),
-			       $cgi_var->param('transc_y_' . $i),
-			       $cgi_var->param('transc_z_' . $i),
+			       scalar $cgi_var->param('apex_' . $i),
+			       scalar $cgi_var->param('color_' . $i),
+			       scalar $cgi_var->param('rotc_x_' . $i),
+			       scalar $cgi_var->param('rotc_y_' . $i),
+			       scalar $cgi_var->param('rotc_z_' . $i),
+			       scalar $cgi_var->param('transc_x_' . $i),
+			       scalar $cgi_var->param('transc_y_' . $i),
+			       scalar $cgi_var->param('transc_z_' . $i),
 			   )) . '}';
 	} # end if use
     } # end for each cut
